@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+
+    background:
+        radial-gradient(circle at top, #ffffff, transparent 45%),
+        linear-gradient(135deg, #ffffff, #ffffff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Soft stars */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: rgb(255, 255, 255);
+    border-radius: 50%;
+    opacity: 0.5;
+
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%,100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.3);
+    }
+}
+
+/* Main card */
+
+.card {
+    width: min(90%, 600px);
+    padding: 45px 30px;
+
+    text-align: center;
+
+    background: rgb(255, 209, 246);
+    border: 1px solid rgb(255, 168, 249);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-radius: 30px;
+
+    
+
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Text */
+
+.subtitle {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.65;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(55px, 13vw, 85px);
+    font-weight: 600;
+
+    color: #ff9add;
+
+    text-shadow:
+        0 0 15px rgba(255,180,225,0.5);
+}
+
+.name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 42px;
+    color: #ff6dc2;
+
+    margin: 5px 0 25px;
+
+    text-shadow:
+        0 0 15px rgba(255, 76, 183, 0.5);
+}
+
+.message {
+    max-width: 480px;
+    margin: auto;
+
+    font-size: 15px;
+    line-height: 1.9;
+
+    color: rgba(0, 0, 0, 0.85);
+}
+
+/* Music */
+
+.music {
+    margin-top: 25px;
+
+    padding: 10px 20px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.08);
+    color: white;
+
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+
+    transition: 0.3s;
+}
+
+.music:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+}
+
+/* Gift */
+
+.gift-area {
+    margin-top: 30px;
+    cursor: pointer;
+}
+
+.gift {
+    position: relative;
+
+    width: 85px;
+    height: 65px;
+
+    margin: auto;
+
+    background: linear-gradient(135deg, #ffa8d2, #e1adff);
+
+    border-radius: 7px;
+
+    
+
+    transition: 0.4s;
+}
+
+.gift:hover {
+    transform: translateY(-7px) rotate(-2deg);
+}
+
+/* Ribbon */
+
+.gift::before {
+    content: "";
+
+    position: absolute;
+
+    width: 12px;
+    height: 100%;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    background: #ffd4ec;
+}
+
+.gift::after {
+    content: "";
+
+    position: absolute;
+
+    width: 95px;
+    height: 14px;
+
+    left: -5px;
+    top: -8px;
+
+    background: #f47fba;
+
+    border-radius: 5px;
+}
+
+.gift-label {
+    margin-top: 10px;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+/* Surprise */
+
+.surprise {
+    max-height: 0;
+    overflow: hidden;
+
+    transition: 0.8s ease;
+}
+
+.surprise.show {
+    max-height: 150px;
+    margin-top: 25px;
+}
+
+.surprise p {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+
+    color: #ff8ccb;
+
+    line-height: 1.5;
+}
+
+/* Floating hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+
+    pointer-events: none;
+
+    font-size: 18px;
+
+    animation: float 7s linear forwards;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Footer */
+
+.footer {
+    margin-top: 25px;
+
+    font-size: 11px;
+    opacity: 0.4;
+}
+.Lilly{
+    width: 220px;
+    height: 280px;
+    position:fixed;
+    display: block;
+    top:0px;
+    right: 0px;
+    z-index: 9999;
+    }
+.Lilly2{
+    width: 260px;
+    height: 320px;
+    position:fixed;
+    display: block;
+    top:340px;
+    left: 30px;
+} 
+.T1
+    {
+     width:290px;
+    height: 360px;
+    position:fixed;
+    display: block;
+    top:-100px;
+    left: 0px;}
+.T2{
+    width: 220px;
+    height: 280px;
+    position:fixed;
+    display: block;
+    top:300px;
+    right: 10px;
+    z-index: 9999;
+    
+    }
+
+    .Bl{
+    width:250px;
+    height: 200px;
+    position:fixed;
+    display: block;
+    top:170px;
+    left: 30px
+    }
+    .Bow{
+    width: 120px;
+    height: 120px;
+    position:fixed;
+    top:220px;
+    right: 200px;
+    }
+</style>
+</head>
+
+
+<body>
+
+<!-- Stars -->
+<div class="stars" id="stars"></div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+
+<div class="card">
+
+    <div class="subtitle">
+        A little surprise for you
+    </div>
+
+    <h1>
+        Happy Birthday
+    </h1>
+
+    <!-- CHANGE THE NAME -->
+    <div class="name">
+        Gagana
+    </div>
+  
+    <!-- CHANGE THIS MESSAGE -->
+
+    <p class="message">
+        
+
+        <br><br>
+
+        May this year bring you peaceful days,
+        genuine smiles, beautiful memories,
+        and everything you've been wishing for.
+        Normal haagi happy birthday 
+        I love your innocence  😇 
+        Eno gottilaa niv mathadadu nan mele iro nambke
+        Nim cute voice idela kelta irbek ansute illandre eno missing feeling nam parichaya tumba dinadu alde irbodu but niv bega atra hagbitri
+        Ene idru nija heltirala ade kushi nim tara yaru ist bega close haglila yellrunu bega nambtira ade nim weakness berer ge hurt hago kelsa madade illa ansute bidi istoutund oller hagbedi
+
+        <br><br>
+
+        Keep smiling. Keep shining.
+        And have the happiest birthday ever. 
+    </p>
+
+
+    <!-- MUSIC BUTTON -->
+
+    <button class="music" onclick="toggleMusic()">
+        Play Music
+    </button>
+
+
+    <!-- GIFT -->
+
+    <div class="gift-area" onclick="openGift()">
+
+        <div class="gift"></div>
+
+        <div class="gift-label">
+            A little gift for you 
+        </div>
+
+    </div>
+
+
+    <!-- SURPRISE -->
+
+    <div class="surprise" id="surprise">
+
+        <p>
+                One more thing...
+            <br>
+            You deserve all the happiness in the world. 💗
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        Made with love & little sparkles ✨
+    </div>
+
+</div>
+<img src="L1.jpeg" class="Lilly">
+<img src="L2.jpeg" class="Lilly2">
+<img src="T1.jpeg" class="T1">
+<img src="T2.jpeg" class="T2">
+<img src="Bl.jpg" class="Bl">
+<img src="Bow.jpg" class="Bow">
+<script>
+
+/* Create a few soft stars */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* Floating hearts */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.innerHTML =
+        Math.random() > 0.5 ? "♡" : "♥";
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.color = "#ffaddd";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 7000);
+}
+
+setInterval(createHeart, 1400);
+
+
+/* Music */
+
+const music = document.getElementById("music");
+
+const musicButton =
+    document.querySelector(".music");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play();
+
+        musicButton.innerHTML =
+            "⏸ Pause Music";
+
+    } else {
+
+        music.pause();
+
+        musicButton.innerHTML =
+            " Play Music";
+    }
+}
+
+
+/* Gift */
+
+function openGift() {
+
+    const surprise =
+        document.getElementById("surprise");
+
+    surprise.classList.toggle("show");
+
+}
+
+</script>
+
+</body>
+</html>
